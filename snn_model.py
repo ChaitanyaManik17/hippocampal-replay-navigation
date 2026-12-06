@@ -370,3 +370,10 @@ class SpikingAgent:
 def make_agent(num_observations: int, seed: int) -> SpikingAgent:
     """Factory accepted by replay_runner --agent snn_model:make_agent."""
     return SpikingAgent(num_observations, seed)
+
+
+def make_memory_model(num_observations: int, seed: int):
+    """Use Charvi's guided-replay adapter for the public memory assays."""
+    from memory_evaluation import ReplayAgentMemory
+
+    return ReplayAgentMemory(make_agent(num_observations, seed))

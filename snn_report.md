@@ -2,6 +2,8 @@
 
 Task 2 of the CS 525 parallel implementation plan is implemented in `snn_model.py`. The standalone evidence includes the supplied spike-pair checks, a real LIF spike raster, and an online corridor pilot with seeds 11, 17, and 23. All three seeds achieved 10/10 final frozen successes after 3,000 real training actions each. This is a small navigation pilot; it does not establish replay benefits or autonomous route recall.
 
+The memory integration now uses Charvi's `ReplayAgentMemory` through `snn_model:make_memory_model`. The original clean-cue failure is reproduced: **0 correct, 55 silent, 5 wrong bins out of 60**, both before and after integration. The short-route diagnostic locates the first failure at subthreshold transmission into the first successor. A controlled attempt to extend recurrent current produced more wrong outputs without improving recall, so the final model retains its original dynamics. See the measured recall investigation below; autonomous route completion remains unsolved.
+
 ![Spike and plasticity diagnostic, including seed-level pilot results](snn_evidence/spike_plasticity_diagnostic.png)
 
 ## Architecture and simulation
@@ -84,11 +86,66 @@ Learning was not monotonic: seed 11 scored 9/10 at 2,500 actions, seed 17 scored
 
 Nonnegative bounded excitatory weights, finite eligibility bounds, refractory periods, and inhibitory feedback limit activity. A 200 ms diffuse-cue check with 40 channels and seed 11 produced 874 excitatory spikes with feedback versus 3,702 without it. This is a controlled circuit diagnostic, not a proof of stability at arbitrary network size or saturation. Global feedback can arrive during refractory time under fully synchronous drive; suppression is not guaranteed for every input. With only four place channels, inhibition can remain subthreshold. Initialization and weight limits are starting parameters rather than fitted biological constants.
 
-The acceptance tests cover the analytic pair response, late reward, zero reward, hard bounds, both plastic projections changing under replay, action teaching, frozen state and RNG isolation, cue removal and recurrence-off transmission, snippet/terminal resets, exact offline time, invalid-input rejection before mutation, and all four modes through the real runner. All 46 repository tests pass, including the 16 new model tests. The existing fixture-regeneration check also passes.
+The acceptance tests cover the analytic pair response, late reward, zero reward, hard bounds, both plastic projections changing under replay, action teaching, frozen state and RNG isolation, cue removal and recurrence-off transmission, snippet/terminal resets, exact offline time, invalid-input rejection before mutation, and all four modes through the real runner. After merging Charvi's evaluator and adding two integration regressions, all **84 repository tests pass**, including 18 SNN tests. The fixture-regeneration check also passes. The new tests load the public memory factory, verify guided learning matches direct replay exactly, and exercise real spike-derived recall through Charvi's scorer while checking complete training-state isolation.
 
 The real-model replay smoke run uses the existing `replay_smoke_config.json`: one seed, 250 original-map actions and 250 blocked-map actions per condition. It completes 72 frozen evaluations, including the immediate blocked-map checkpoint. Each condition gets ten offline sessions and 10,000 ms; each active replay condition gets 400 replayed transitions, while rest gets zero updates. All offline maze-call counts are zero. The [smoke artifacts](snn_evidence/replay_smoke/) retain the configuration, evaluation rows, offline session counts, and sampled replay log. These are interface and accounting checks, not enough data to compare replay performance.
 
-Cue-noise, memory-load, route-similarity, interference/retention, and useful spontaneous sequence completion still require the team's integrated memory assays. No success claim for those capabilities is made here. More seeds, harder mazes, rate diagnostics during prolonged replay, and parameter sensitivity checks are needed for general scientific conclusions.
+The integrated memory assays now run, but clean-cue recall is at floor. Noise, load, similarity, and interference results therefore cannot establish useful memory capacity or robustness. More seeds, harder mazes, rate diagnostics during prolonged replay, and parameter sensitivity checks are needed for general scientific conclusions.
+
+## Measured recall investigation
+
+The branch started at `699dfad805cba03b03bf57a0f69270a4b2a34e0f` and incorporates main through `1b173d2`. The evaluator, route sampling, timing, reward schedule, and scoring are unchanged. `make_memory_model(num_observations, seed)` returns exactly `ReplayAgentMemory(make_agent(num_observations, seed))`; it does not introduce another memory mechanism.
+
+`snn_recall_diagnostics.py` observes a separate frozen model. It supplies only the starting cue and timing, records every excitatory spike with its relative millisecond and neuron ID, sums those spikes into place populations, and checks each prediction against the public `recall()` result. Only then does the evaluator use the expected continuation to score it. No expected successor, route length beyond the requested bin count, map, or target-specific stimulation enters recall. Traces include the cue interval but score only subsequent bins.
+
+### One short route: where propagation stops
+
+The first diagnostic uses one unambiguous route, `(1,1) → (1,2) → (1,3) → (1,4)`, or observation IDs `8 → 9 → 10 → 11`, in the fixed 49-position network, seed 11. Training uses 20 exposures to its three transitions, each lasting 25 ms, with rewards `-0.005, -0.005, +1`. Recall starts from cleared transient state, drives only channels `32–35` for 25 ms, then removes all input for three 25 ms bins. The same route and initialized network are compared before learning, after learning, and after learning with recurrence disabled.
+
+| Condition | Cue E spikes / decoded place | Bin 1 E spikes / prediction (expected 9) | Bin 2 (expected 10) | Bin 3 (expected 11) |
+| --- | --- | --- | --- | --- |
+| Untrained, recurrence on | 10 / 8 | 0 / None | 0 / None | 0 / None |
+| Trained, recurrence on | 10 / 8 | 0 / None | 0 / None | 0 / None |
+| Trained, recurrence off | 10 / 8 | 0 / None | 0 / None | 0 / None |
+
+There is only **one** direct edge from the four neurons for place 8 to those for place 9: neuron `32 → 36`. Its weight grows from **0.12 to 0.354146318**. The next hops have three and two forward edges respectively, all reaching the 0.6 cap. Learning therefore does change the forward connections. However, neuron 36 peaks at **0.556671458**, below the spike threshold of 1; it never fires. Its untrained peak is 0.188624226, and its recurrence-off peak is zero. Recurrence transmits current, but fails at the very first successor, before a sequence can start.
+
+The cue spikes occur at 7, 8, 16, 18, and 25 ms (two neurons at each time). The last cue spike reaches the successor at 26 ms, but remains subthreshold. After that, there are no excitatory spikes in any scored bin. A readout or scoring change cannot recover a route from these empty spike bins.
+
+Across the original routes, **10 of 60 forward place-to-place hops have no direct recurrent edge at all**. The four-neuron code and 0.08 neuron-level connection probability can leave sparse or absent paths, and the current one-tick jumps do not reliably recruit the next assembly. The missing direct edges alone do not prove that indirect propagation is impossible; the recorded spikes show what actually occurs. These are limitations of this model/parameterization, not evidence of a reversed STDP rule or an accidentally disabled recurrence switch.
+
+### Original three-seed comparison
+
+This uses Charvi's unchanged `AssayConfig`: seeds 11/17/23; four disjoint six-cell routes per seed from `sample_disjoint_routes(4, 6, seed)`; 20 exposures per route; 25 ms per replay transition; clean first-place cue for 25 ms; five 25 ms post-cue bins per route. Correct, silent (`None`), and wrong are mutually exclusive and cover all 60 bins. All 55 `None` bins here contain **zero spikes**, with no ties. Route IDs, expected continuations, every prediction, and spike events are saved in the evidence.
+
+| Seed | Before: correct / silent / wrong | After: correct / silent / wrong |
+| --- | ---: | ---: |
+| 11 | 0 / 19 / 1 | 0 / 19 / 1 |
+| 17 | 0 / 19 / 1 | 0 / 19 / 1 |
+| 23 | 0 / 17 / 3 | 0 / 17 / 3 |
+| **Total** | **0 / 55 / 5** | **0 / 55 / 5** |
+
+Both untrained recurrence-on and trained recurrence-off controls yield **0 correct / 60 silent / 0 wrong**. Each of the five trained wrong predictions repeats the cued location in the first bin; none is a learned successor. All failed seeds remain in the denominator. Before/after bin and edge CSVs are identical; only the model source hash changes because of the adapter.
+
+### One tested intervention, rejected
+
+To test the weak/brief-current hypothesis, the evaluator offers `--persistent-current-ms 5`: each recurrent jump leaves a current that decays exponentially over 5 ms, rather than disappearing after its delivery tick. It preserves the graph, seeds, initial weights, learning rule, timing, and decoder, but adds charge; it is a mechanistic experiment, not a fitted biological constant or a confirmed implementation correction.
+
+The trained short-route network then emits 41 cue-period E spikes, including two at place 9 and one at place 10, so stronger current can recruit successors. But it also recruits many unrelated places. The first post-cue bin contains 11 spikes spread equally over 11 places, hence a tie and `None`; the next two bins are silent. It still scores 0/3.
+
+On the original three seeds the intervention scores respectively **0/18/2, 0/18/2, and 0/14/6** (correct / None / wrong): **0 correct, 50 None, 10 wrong out of 60**. Of the 50 None bins, 39 are truly silent and 11 are ties. Doubling wrong predictions with no correct recall does not justify changing the production dynamics. The retained model change is the missing adapter; the rejected intervention lives only in the diagnostic evaluator. No numerical implementation bug in recall or recurrent transmission was confirmed, so no speculative dynamics fix or success assertion was added.
+
+The remaining limitation is reliable, selective propagation through learned place assemblies with the required post-cue timing. This investigation does not identify a validated parameter or architecture change that solves it. A future change must address connectivity, recruitment and timing together and revalidate navigation and activity, without exposing the expected route to the model.
+
+### Evidence and verification
+
+The compact bundles under [recall](snn_evidence/recall/) contain before/after and rejected-intervention `bins.csv`, `edges.csv`, and `summary.json`. The summary records all routes, full settings, runtime, source hashes, seed counts, and silent-versus-tie counts. Spike event tokens are `relative_ms:neuron`; `place_counts` tokens are `observation:count`; an empty decoded CSV cell means `None`. Bin 0 is the cue and is excluded from accuracy. `target_voltage_max` is evaluator-only: it inspects the first successor during the cue and that bin's expected location after cue removal; a spike crossing is recorded as at least 1 because the simulator immediately resets voltage.
+
+The full public memory command is saved under [memory](snn_evidence/memory/). All six assay families have zero correct recall: 969 trial rows, comprising 4,845 bins with **0 correct / 4,670 None / 175 wrong**. These pooled counts include repeated routes, controls and cue draws, and are not independent replications. Flat zero curves do not show resistance to noise or interference.
+
+The unchanged four-condition replay smoke test produces 72 evaluations and 40 offline sessions: each condition gets 10,000 ms; active conditions get 400 replay transitions each; rest gets zero; offline maze calls remain zero. All original and blocked phases complete. A fresh corridor pilot was also run despite retaining the dynamics: it reproduces all 210 checkpoint rollouts and the final **10/10 per seed**, including the earlier failures and training cutoff rows. These navigation checks remain separate from the failed recall result.
+
+[verification.json](snn_evidence/verification.json) records the validation commands, runtime, output hashes, and accounting checks. The merged full suite passes 84 tests, and `parallel_fixtures --check` passes. The retained change adds no new configurable model dynamics.
 
 ## Reproduce
 
@@ -97,9 +154,14 @@ From the repository root in a Python environment with NumPy and Matplotlib:
 ```bash
 python -m pip install -r requirements-snn.txt
 python -m parallel_fixtures --check
-python -m unittest test_snn_model test_parallel_fixtures test_replay -v
+python -m unittest discover -v
 python -m snn_diagnostics --config snn_pilot_config.json --output runs/snn_pilot
+python -m memory_evaluation assays --model snn_model:make_memory_model --output runs/snn_memory
 python -m replay_runner --config replay_smoke_config.json --agent snn_model:make_agent --output runs/snn_replay_smoke
+git show 699dfad805cba03b03bf57a0f69270a4b2a34e0f:snn_model.py > /tmp/snn_model_before.py
+python -m snn_recall_diagnostics --model-file /tmp/snn_model_before.py --output runs/snn_recall_before
+python -m snn_recall_diagnostics --output runs/snn_recall_after
+python -m snn_recall_diagnostics --persistent-current-ms 5 --output runs/snn_recall_persistent
 ```
 
-To regenerate the committed evidence, use `--output snn_evidence`. Full `python -m unittest discover -v` additionally needs PyTorch for the existing DQN regression. The SNN was tested with Python 3.14.4, NumPy 2.3.5, and Matplotlib 3.10.8 on macOS arm64; full regression used a platform-compatible PyTorch 2.15.0. The baseline's Linux/Python 3.12 dependency pin remains unchanged.
+Use fresh output folders for each investigation: `snn_recall_diagnostics` refuses an existing destination. The diagnostic `summary.json` is written last and identifies a completed bundle. Full `python -m unittest discover -v` additionally needs PyTorch for the existing DQN regression. The verification used Python 3.14.4, NumPy 2.3.5, Matplotlib 3.10.8, and platform-compatible PyTorch 2.15.0 on macOS arm64. The baseline's Linux/Python 3.12 dependency pin remains unchanged; on the verification platform install `torch==2.15.0` alongside `requirements-snn.txt`.

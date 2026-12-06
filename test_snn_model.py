@@ -169,6 +169,53 @@ class ModelTests(unittest.TestCase):
             self.assertEqual(pickle.dumps(self.agent), before)
         self.assertEqual(self.agent.recall([], recall_bins=3), [None, None, None])
 
+    def test_public_memory_factory_uses_existing_adapter_and_replay_learning(self):
+        from memory_evaluation import ReplayAgentMemory, Route, _load_factory
+
+        factory = _load_factory("snn_model:make_memory_model")
+        memory = factory(49, 11)
+        self.assertIsInstance(memory, ReplayAgentMemory)
+        self.assertIsInstance(memory.agent, SpikingAgent)
+        route = Route("short", ((1, 1), (1, 2), (1, 3), (1, 4)))
+        direct = make_agent(49, 11)
+        memory.learn([route], exposure_per_route=2)
+        for _ in range(2):
+            direct.replay(route.transitions(), step_ms=25)
+        self.assertEqual(memory.agent.replay_updates, 6)
+        self.assertEqual(memory.agent.offline_ms, 150)
+        self.assertEqual(memory.agent.online_updates, 0)
+        self.assertEqual(pickle.dumps(memory.agent), pickle.dumps(direct))
+        self.assertTrue(np.any(memory.agent.recurrent.weights != self.agent.recurrent.weights))
+
+    def test_memory_evaluator_recall_preserves_training_state_and_uses_real_spikes(self):
+        from memory_evaluation import RecallTrial, Route, run_trial
+        from snn_model import make_memory_model
+        from snn_recall_diagnostics import trace_probe
+
+        memory = make_memory_model(49, 11)
+        route = Route("short", ((1, 1), (1, 2), (1, 3), (1, 4)))
+        memory.learn([route], exposure_per_route=2)
+        before = pickle.dumps(memory.agent)
+        for recurrence in (True, False):
+            trial = RecallTrial((32, 33, 34, 35), cue_ms=19, recall_bins=3,
+                                bin_ms=13, recurrence=recurrence)
+            score = run_trial(memory, trial, [route.observations[1:]], num_observations=49)
+            decoded, bins = trace_probe(memory.agent, trial.cue_channels, cue_ms=19,
+                                        recall_bins=3, bin_ms=13, recurrence=recurrence)
+            self.assertEqual(tuple(decoded), score.decoded)
+            self.assertEqual(score.bins, 3)
+            self.assertEqual([r["end_ms"] for r in bins], [19, 32, 45, 58])
+            for row in bins:
+                events = row["exc_events_ms_neuron"].split()
+                self.assertEqual(len(events), row["exc_spikes"])
+                counts = np.zeros(49, dtype=int)
+                for event in events:
+                    counts[int(event.split(":")[1]) // 4] += 1
+                best = np.flatnonzero(counts == counts.max())
+                expected = int(best[0]) if counts.max() > 0 and len(best) == 1 else None
+                self.assertEqual(row["decoded"], expected)
+            self.assertEqual(pickle.dumps(memory.agent), before)
+
     def test_recurrence_switch_removes_actual_postcue_excitation(self):
         # A controlled edge set routes one cue population into a distinct one.
         # This checks the probe mechanism, not learned sequence recall accuracy.

@@ -1,0 +1,253 @@
+experiment,seed,condition,route_id,hop,direction,source,target,edges,target_neurons,weight_sum,max_incoming_jump,edges_source_target_weight
+short,11,untrained,short-8-9-10-11,1,forward,8,9,1,1,0.12,0.12,32:36:0.12
+short,11,untrained,short-8-9-10-11,1,reverse,9,8,1,1,0.12,0.12,37:34:0.12
+short,11,untrained,short-8-9-10-11,2,forward,9,10,3,2,0.36,0.24,36:42:0.12 38:41:0.12 38:42:0.12
+short,11,untrained,short-8-9-10-11,2,reverse,10,9,2,2,0.24,0.12,43:36:0.12 43:38:0.12
+short,11,untrained,short-8-9-10-11,3,forward,10,11,2,2,0.24,0.12,42:44:0.12 42:47:0.12
+short,11,untrained,short-8-9-10-11,3,reverse,11,10,2,2,0.24,0.12,44:41:0.12 46:43:0.12
+short,11,trained,short-8-9-10-11,1,forward,8,9,1,1,0.3541463175867648,0.3541463175867648,32:36:0.354146318
+short,11,trained,short-8-9-10-11,1,reverse,9,8,1,1,0.0,0.0,37:34:0
+short,11,trained,short-8-9-10-11,2,forward,9,10,3,2,1.7999999999999998,1.2,36:42:0.6 38:41:0.6 38:42:0.6
+short,11,trained,short-8-9-10-11,2,reverse,10,9,2,2,0.0,0.0,43:36:0 43:38:0
+short,11,trained,short-8-9-10-11,3,forward,10,11,2,2,1.2,0.6,42:44:0.6 42:47:0.6
+short,11,trained,short-8-9-10-11,3,reverse,11,10,2,2,0.0,0.0,44:41:0 46:43:0
+original,11,untrained,route-0,1,forward,18,11,0,0,0.0,0.0,
+original,11,untrained,route-0,1,reverse,11,18,2,2,0.24,0.12,45:72:0.12 46:73:0.12
+original,11,untrained,route-0,2,forward,11,12,2,1,0.24,0.24,44:51:0.12 46:51:0.12
+original,11,untrained,route-0,2,reverse,12,11,0,0,0.0,0.0,
+original,11,untrained,route-0,3,forward,12,5,2,2,0.24,0.12,50:22:0.12 51:20:0.12
+original,11,untrained,route-0,3,reverse,5,12,0,0,0.0,0.0,
+original,11,untrained,route-0,4,forward,5,4,1,1,0.12,0.12,21:18:0.12
+original,11,untrained,route-0,4,reverse,4,5,1,1,0.12,0.12,16:23:0.12
+original,11,untrained,route-0,5,forward,4,3,1,1,0.12,0.12,16:14:0.12
+original,11,untrained,route-0,5,reverse,3,4,2,2,0.24,0.12,13:17:0.12 14:19:0.12
+original,11,untrained,route-1,1,forward,10,9,2,2,0.24,0.12,43:36:0.12 43:38:0.12
+original,11,untrained,route-1,1,reverse,9,10,3,2,0.36,0.24,36:42:0.12 38:41:0.12 38:42:0.12
+original,11,untrained,route-1,2,forward,9,16,1,1,0.12,0.12,37:66:0.12
+original,11,untrained,route-1,2,reverse,16,9,1,1,0.12,0.12,65:38:0.12
+original,11,untrained,route-1,3,forward,16,17,2,1,0.24,0.24,66:71:0.12 67:71:0.12
+original,11,untrained,route-1,3,reverse,17,16,0,0,0.0,0.0,
+original,11,untrained,route-1,4,forward,17,24,1,1,0.12,0.12,70:96:0.12
+original,11,untrained,route-1,4,reverse,24,17,1,1,0.12,0.12,97:69:0.12
+original,11,untrained,route-1,5,forward,24,23,2,2,0.24,0.12,96:93:0.12 98:94:0.12
+original,11,untrained,route-1,5,reverse,23,24,0,0,0.0,0.0,
+original,11,untrained,route-2,1,forward,2,1,2,2,0.24,0.12,9:5:0.12 11:6:0.12
+original,11,untrained,route-2,1,reverse,1,2,3,3,0.36,0.12,4:10:0.12 6:9:0.12 7:11:0.12
+original,11,untrained,route-2,2,forward,1,8,3,2,0.36,0.24,6:34:0.12 7:32:0.12 7:34:0.12
+original,11,untrained,route-2,2,reverse,8,1,1,1,0.12,0.12,34:6:0.12
+original,11,untrained,route-2,3,forward,8,15,1,1,0.12,0.12,33:60:0.12
+original,11,untrained,route-2,3,reverse,15,8,4,3,0.48,0.24,60:35:0.12 61:35:0.12 62:33:0.12 63:32:0.12
+original,11,untrained,route-2,4,forward,15,14,2,2,0.24,0.12,60:58:0.12 62:57:0.12
+original,11,untrained,route-2,4,reverse,14,15,0,0,0.0,0.0,
+original,11,untrained,route-2,5,forward,14,7,1,1,0.12,0.12,59:29:0.12
+original,11,untrained,route-2,5,reverse,7,14,1,1,0.12,0.12,29:57:0.12
+original,11,untrained,route-3,1,forward,28,21,1,1,0.12,0.12,115:84:0.12
+original,11,untrained,route-3,1,reverse,21,28,2,2,0.24,0.12,86:113:0.12 87:114:0.12
+original,11,untrained,route-3,2,forward,21,22,3,3,0.36,0.12,84:88:0.12 84:90:0.12 86:91:0.12
+original,11,untrained,route-3,2,reverse,22,21,0,0,0.0,0.0,
+original,11,untrained,route-3,3,forward,22,29,1,1,0.12,0.12,90:118:0.12
+original,11,untrained,route-3,3,reverse,29,22,2,2,0.24,0.12,117:90:0.12 118:89:0.12
+original,11,untrained,route-3,4,forward,29,36,1,1,0.12,0.12,116:145:0.12
+original,11,untrained,route-3,4,reverse,36,29,1,1,0.12,0.12,146:119:0.12
+original,11,untrained,route-3,5,forward,36,37,1,1,0.12,0.12,144:151:0.12
+original,11,untrained,route-3,5,reverse,37,36,0,0,0.0,0.0,
+original,11,trained,route-0,1,forward,18,11,0,0,0.0,0.0,
+original,11,trained,route-0,1,reverse,11,18,2,2,0.0,0.0,45:72:0 46:73:0
+original,11,trained,route-0,2,forward,11,12,2,1,1.2,1.2,44:51:0.6 46:51:0.6
+original,11,trained,route-0,2,reverse,12,11,0,0,0.0,0.0,
+original,11,trained,route-0,3,forward,12,5,2,2,1.2,0.6,50:22:0.6 51:20:0.6
+original,11,trained,route-0,3,reverse,5,12,0,0,0.0,0.0,
+original,11,trained,route-0,4,forward,5,4,1,1,0.6,0.6,21:18:0.6
+original,11,trained,route-0,4,reverse,4,5,1,1,0.0,0.0,16:23:0
+original,11,trained,route-0,5,forward,4,3,1,1,0.3592992407810928,0.3592992407810928,16:14:0.359299241
+original,11,trained,route-0,5,reverse,3,4,2,2,0.0,0.0,13:17:0 14:19:0
+original,11,trained,route-1,1,forward,10,9,2,2,0.7687302019273122,0.42432024263347307,43:36:0.344409959 43:38:0.424320243
+original,11,trained,route-1,1,reverse,9,10,3,2,0.0,0.0,36:42:0 38:41:0 38:42:0
+original,11,trained,route-1,2,forward,9,16,1,1,0.4577546579623453,0.4577546579623453,37:66:0.457754658
+original,11,trained,route-1,2,reverse,16,9,1,1,0.0,0.0,65:38:0
+original,11,trained,route-1,3,forward,16,17,2,1,1.2,1.2,66:71:0.6 67:71:0.6
+original,11,trained,route-1,3,reverse,17,16,0,0,0.0,0.0,
+original,11,trained,route-1,4,forward,17,24,1,1,0.6,0.6,70:96:0.6
+original,11,trained,route-1,4,reverse,24,17,1,1,0.0,0.0,97:69:0
+original,11,trained,route-1,5,forward,24,23,2,2,1.1625876329208176,0.6,96:93:0.562587633 98:94:0.6
+original,11,trained,route-1,5,reverse,23,24,0,0,0.0,0.0,
+original,11,trained,route-2,1,forward,2,1,2,2,0.7472566837872846,0.408633585291341,9:5:0.408633585 11:6:0.338623098
+original,11,trained,route-2,1,reverse,1,2,3,3,0.0,0.0,4:10:0 6:9:0 7:11:0
+original,11,trained,route-2,2,forward,1,8,3,2,1.7055145221478138,1.1346438775126004,6:34:0.555716456 7:32:0.570870645 7:34:0.578927421
+original,11,trained,route-2,2,reverse,8,1,1,1,0.0,0.0,34:6:0
+original,11,trained,route-2,3,forward,8,15,1,1,0.6,0.6,33:60:0.6
+original,11,trained,route-2,3,reverse,15,8,4,3,0.0,0.0,60:35:0 61:35:0 62:33:0 63:32:0
+original,11,trained,route-2,4,forward,15,14,2,2,1.2,0.6,60:58:0.6 62:57:0.6
+original,11,trained,route-2,4,reverse,14,15,0,0,0.0,0.0,
+original,11,trained,route-2,5,forward,14,7,1,1,0.6,0.6,59:29:0.6
+original,11,trained,route-2,5,reverse,7,14,1,1,0.0,0.0,29:57:0
+original,11,trained,route-3,1,forward,28,21,1,1,0.40655645534156754,0.40655645534156754,115:84:0.406556455
+original,11,trained,route-3,1,reverse,21,28,2,2,0.0,0.0,86:113:0 87:114:0
+original,11,trained,route-3,2,forward,21,22,3,3,1.7999999999999998,0.6,84:88:0.6 84:90:0.6 86:91:0.6
+original,11,trained,route-3,2,reverse,22,21,0,0,0.0,0.0,
+original,11,trained,route-3,3,forward,22,29,1,1,0.6,0.6,90:118:0.6
+original,11,trained,route-3,3,reverse,29,22,2,2,0.0,0.0,117:90:0 118:89:0
+original,11,trained,route-3,4,forward,29,36,1,1,0.6,0.6,116:145:0.6
+original,11,trained,route-3,4,reverse,36,29,1,1,0.0,0.0,146:119:0
+original,11,trained,route-3,5,forward,36,37,1,1,0.37114944379901715,0.37114944379901715,144:151:0.371149444
+original,11,trained,route-3,5,reverse,37,36,0,0,0.0,0.0,
+original,17,untrained,route-0,1,forward,44,43,1,1,0.12,0.12,179:172:0.12
+original,17,untrained,route-0,1,reverse,43,44,0,0,0.0,0.0,
+original,17,untrained,route-0,2,forward,43,36,2,2,0.24,0.12,172:145:0.12 174:146:0.12
+original,17,untrained,route-0,2,reverse,36,43,0,0,0.0,0.0,
+original,17,untrained,route-0,3,forward,36,37,2,2,0.24,0.12,145:150:0.12 145:151:0.12
+original,17,untrained,route-0,3,reverse,37,36,2,1,0.24,0.24,149:144:0.12 151:144:0.12
+original,17,untrained,route-0,4,forward,37,30,2,2,0.24,0.12,150:122:0.12 151:121:0.12
+original,17,untrained,route-0,4,reverse,30,37,0,0,0.0,0.0,
+original,17,untrained,route-0,5,forward,30,29,2,2,0.24,0.12,120:117:0.12 122:119:0.12
+original,17,untrained,route-0,5,reverse,29,30,0,0,0.0,0.0,
+original,17,untrained,route-1,1,forward,1,0,1,1,0.12,0.12,7:2:0.12
+original,17,untrained,route-1,1,reverse,0,1,1,1,0.12,0.12,1:6:0.12
+original,17,untrained,route-1,2,forward,0,7,1,1,0.12,0.12,1:31:0.12
+original,17,untrained,route-1,2,reverse,7,0,0,0,0.0,0.0,
+original,17,untrained,route-1,3,forward,7,14,2,1,0.24,0.24,28:59:0.12 31:59:0.12
+original,17,untrained,route-1,3,reverse,14,7,2,2,0.24,0.12,56:29:0.12 59:31:0.12
+original,17,untrained,route-1,4,forward,14,21,2,2,0.24,0.12,57:84:0.12 58:86:0.12
+original,17,untrained,route-1,4,reverse,21,14,4,3,0.48,0.24,84:57:0.12 84:59:0.12 85:59:0.12 86:58:0.12
+original,17,untrained,route-1,5,forward,21,22,1,1,0.12,0.12,84:91:0.12
+original,17,untrained,route-1,5,reverse,22,21,2,2,0.24,0.12,88:86:0.12 90:87:0.12
+original,17,untrained,route-2,1,forward,17,16,4,4,0.48,0.12,68:67:0.12 69:64:0.12 69:65:0.12 70:66:0.12
+original,17,untrained,route-2,1,reverse,16,17,4,4,0.48,0.12,64:69:0.12 65:70:0.12 65:71:0.12 66:68:0.12
+original,17,untrained,route-2,2,forward,16,9,0,0,0.0,0.0,
+original,17,untrained,route-2,2,reverse,9,16,1,1,0.12,0.12,38:67:0.12
+original,17,untrained,route-2,3,forward,9,2,2,2,0.24,0.12,37:10:0.12 39:8:0.12
+original,17,untrained,route-2,3,reverse,2,9,1,1,0.12,0.12,11:38:0.12
+original,17,untrained,route-2,4,forward,2,3,1,1,0.12,0.12,11:12:0.12
+original,17,untrained,route-2,4,reverse,3,2,1,1,0.12,0.12,13:9:0.12
+original,17,untrained,route-2,5,forward,3,10,1,1,0.12,0.12,15:41:0.12
+original,17,untrained,route-2,5,reverse,10,3,1,1,0.12,0.12,42:12:0.12
+original,17,untrained,route-3,1,forward,39,46,1,1,0.12,0.12,159:184:0.12
+original,17,untrained,route-3,1,reverse,46,39,2,2,0.24,0.12,185:158:0.12 187:157:0.12
+original,17,untrained,route-3,2,forward,46,47,3,2,0.36,0.24,184:191:0.12 187:190:0.12 187:191:0.12
+original,17,untrained,route-3,2,reverse,47,46,2,2,0.24,0.12,188:185:0.12 191:186:0.12
+original,17,untrained,route-3,3,forward,47,48,1,1,0.12,0.12,189:192:0.12
+original,17,untrained,route-3,3,reverse,48,47,3,3,0.36,0.12,192:190:0.12 194:191:0.12 195:189:0.12
+original,17,untrained,route-3,4,forward,48,41,2,2,0.24,0.12,193:167:0.12 194:165:0.12
+original,17,untrained,route-3,4,reverse,41,48,4,3,0.48,0.24,164:194:0.12 164:195:0.12 165:192:0.12 166:195:0.12
+original,17,untrained,route-3,5,forward,41,40,2,2,0.24,0.12,164:163:0.12 165:160:0.12
+original,17,untrained,route-3,5,reverse,40,41,3,2,0.36,0.24,160:165:0.12 161:165:0.12 163:166:0.12
+original,17,trained,route-0,1,forward,44,43,1,1,0.32758304299312097,0.32758304299312097,179:172:0.327583043
+original,17,trained,route-0,1,reverse,43,44,0,0,0.0,0.0,
+original,17,trained,route-0,2,forward,43,36,2,2,1.189394352086806,0.6,172:145:0.589394352 174:146:0.6
+original,17,trained,route-0,2,reverse,36,43,0,0,0.0,0.0,
+original,17,trained,route-0,3,forward,36,37,2,2,1.2,0.6,145:150:0.6 145:151:0.6
+original,17,trained,route-0,3,reverse,37,36,2,1,0.0,0.0,149:144:0 151:144:0
+original,17,trained,route-0,4,forward,37,30,2,2,1.2,0.6,150:122:0.6 151:121:0.6
+original,17,trained,route-0,4,reverse,30,37,0,0,0.0,0.0,
+original,17,trained,route-0,5,forward,30,29,2,2,1.2,0.6,120:117:0.6 122:119:0.6
+original,17,trained,route-0,5,reverse,29,30,0,0,0.0,0.0,
+original,17,trained,route-1,1,forward,1,0,1,1,0.408633585291341,0.408633585291341,7:2:0.408633585
+original,17,trained,route-1,1,reverse,0,1,1,1,0.0,0.0,1:6:0
+original,17,trained,route-1,2,forward,0,7,1,1,0.6,0.6,1:31:0.6
+original,17,trained,route-1,2,reverse,7,0,0,0,0.0,0.0,
+original,17,trained,route-1,3,forward,7,14,2,1,1.2,1.2,28:59:0.6 31:59:0.6
+original,17,trained,route-1,3,reverse,14,7,2,2,0.0,0.0,56:29:0 59:31:0
+original,17,trained,route-1,4,forward,14,21,2,2,1.0944300002370213,0.6,57:84:0.49443 58:86:0.6
+original,17,trained,route-1,4,reverse,21,14,4,3,0.0,0.0,84:57:0 84:59:0 85:59:0 86:58:0
+original,17,trained,route-1,5,forward,21,22,1,1,0.3404494213811271,0.3404494213811271,84:91:0.340449421
+original,17,trained,route-1,5,reverse,22,21,2,2,0.0,0.0,88:86:0 90:87:0
+original,17,trained,route-2,1,forward,17,16,4,4,1.5849618640902514,0.42197639454042835,68:67:0.421976395 69:64:0.338623098 69:65:0.407248832 70:66:0.417113539
+original,17,trained,route-2,1,reverse,16,17,4,4,0.0,0.0,64:69:0 65:70:0 65:71:0 66:68:0
+original,17,trained,route-2,2,forward,16,9,0,0,0.0,0.0,
+original,17,trained,route-2,2,reverse,9,16,1,1,0.0,0.0,38:67:0
+original,17,trained,route-2,3,forward,9,2,2,2,1.2,0.6,37:10:0.6 39:8:0.6
+original,17,trained,route-2,3,reverse,2,9,1,1,0.0,0.0,11:38:0
+original,17,trained,route-2,4,forward,2,3,1,1,0.6,0.6,11:12:0.6
+original,17,trained,route-2,4,reverse,3,2,1,1,0.0,0.0,13:9:0
+original,17,trained,route-2,5,forward,3,10,1,1,0.3879025240223564,0.3879025240223564,15:41:0.387902524
+original,17,trained,route-2,5,reverse,10,3,1,1,0.0,0.0,42:12:0
+original,17,trained,route-3,1,forward,39,46,1,1,0.34766327038690836,0.34766327038690836,159:184:0.34766327
+original,17,trained,route-3,1,reverse,46,39,2,2,0.0,0.0,185:158:0 187:157:0
+original,17,trained,route-3,2,forward,46,47,3,2,1.7730338745358285,1.2,184:191:0.6 187:190:0.573033875 187:191:0.6
+original,17,trained,route-3,2,reverse,47,46,2,2,0.0,0.0,188:185:0 191:186:0
+original,17,trained,route-3,3,forward,47,48,1,1,0.6,0.6,189:192:0.6
+original,17,trained,route-3,3,reverse,48,47,3,3,0.0,0.0,192:190:0 194:191:0 195:189:0
+original,17,trained,route-3,4,forward,48,41,2,2,1.2,0.6,193:167:0.6 194:165:0.6
+original,17,trained,route-3,4,reverse,41,48,4,3,0.0,0.0,164:194:0 164:195:0 165:192:0 166:195:0
+original,17,trained,route-3,5,forward,41,40,2,2,1.2,0.6,164:163:0.6 165:160:0.6
+original,17,trained,route-3,5,reverse,40,41,3,2,0.0,0.0,160:165:0 161:165:0 163:166:0
+original,23,untrained,route-0,1,forward,26,27,0,0,0.0,0.0,
+original,23,untrained,route-0,1,reverse,27,26,2,1,0.24,0.24,109:106:0.12 111:106:0.12
+original,23,untrained,route-0,2,forward,27,20,1,1,0.12,0.12,109:81:0.12
+original,23,untrained,route-0,2,reverse,20,27,1,1,0.12,0.12,81:110:0.12
+original,23,untrained,route-0,3,forward,20,19,0,0,0.0,0.0,
+original,23,untrained,route-0,3,reverse,19,20,3,3,0.36,0.12,77:82:0.12 78:83:0.12 79:81:0.12
+original,23,untrained,route-0,4,forward,19,18,1,1,0.12,0.12,76:72:0.12
+original,23,untrained,route-0,4,reverse,18,19,2,2,0.24,0.12,73:78:0.12 73:79:0.12
+original,23,untrained,route-0,5,forward,18,25,2,2,0.24,0.12,73:102:0.12 74:100:0.12
+original,23,untrained,route-0,5,reverse,25,18,1,1,0.12,0.12,101:75:0.12
+original,23,untrained,route-1,1,forward,31,38,1,1,0.12,0.12,126:152:0.12
+original,23,untrained,route-1,1,reverse,38,31,0,0,0.0,0.0,
+original,23,untrained,route-1,2,forward,38,39,0,0,0.0,0.0,
+original,23,untrained,route-1,2,reverse,39,38,1,1,0.12,0.12,157:154:0.12
+original,23,untrained,route-1,3,forward,39,32,0,0,0.0,0.0,
+original,23,untrained,route-1,3,reverse,32,39,1,1,0.12,0.12,131:157:0.12
+original,23,untrained,route-1,4,forward,32,33,4,2,0.48,0.36,128:132:0.12 128:135:0.12 129:135:0.12 130:135:0.12
+original,23,untrained,route-1,4,reverse,33,32,2,2,0.24,0.12,135:128:0.12 135:131:0.12
+original,23,untrained,route-1,5,forward,33,34,1,1,0.12,0.12,134:138:0.12
+original,23,untrained,route-1,5,reverse,34,33,1,1,0.12,0.12,137:132:0.12
+original,23,untrained,route-2,1,forward,44,45,1,1,0.12,0.12,176:181:0.12
+original,23,untrained,route-2,1,reverse,45,44,2,2,0.24,0.12,180:176:0.12 182:178:0.12
+original,23,untrained,route-2,2,forward,45,46,1,1,0.12,0.12,180:185:0.12
+original,23,untrained,route-2,2,reverse,46,45,4,3,0.48,0.24,184:180:0.12 184:181:0.12 186:182:0.12 187:180:0.12
+original,23,untrained,route-2,3,forward,46,47,0,0,0.0,0.0,
+original,23,untrained,route-2,3,reverse,47,46,1,1,0.12,0.12,188:187:0.12
+original,23,untrained,route-2,4,forward,47,40,1,1,0.12,0.12,191:163:0.12
+original,23,untrained,route-2,4,reverse,40,47,1,1,0.12,0.12,163:191:0.12
+original,23,untrained,route-2,5,forward,40,41,2,2,0.24,0.12,160:164:0.12 162:167:0.12
+original,23,untrained,route-2,5,reverse,41,40,1,1,0.12,0.12,166:163:0.12
+original,23,untrained,route-3,1,forward,22,15,1,1,0.12,0.12,90:62:0.12
+original,23,untrained,route-3,1,reverse,15,22,2,2,0.24,0.12,62:90:0.12 63:89:0.12
+original,23,untrained,route-3,2,forward,15,8,0,0,0.0,0.0,
+original,23,untrained,route-3,2,reverse,8,15,4,3,0.48,0.24,32:60:0.12 33:60:0.12 34:61:0.12 35:63:0.12
+original,23,untrained,route-3,3,forward,8,9,1,1,0.12,0.12,34:37:0.12
+original,23,untrained,route-3,3,reverse,9,8,1,1,0.12,0.12,36:32:0.12
+original,23,untrained,route-3,4,forward,9,2,0,0,0.0,0.0,
+original,23,untrained,route-3,4,reverse,2,9,1,1,0.12,0.12,8:37:0.12
+original,23,untrained,route-3,5,forward,2,1,0,0,0.0,0.0,
+original,23,untrained,route-3,5,reverse,1,2,0,0,0.0,0.0,
+original,23,trained,route-0,1,forward,26,27,0,0,0.0,0.0,
+original,23,trained,route-0,1,reverse,27,26,2,1,0.0,0.0,109:106:0 111:106:0
+original,23,trained,route-0,2,forward,27,20,1,1,0.472248108150221,0.472248108150221,109:81:0.472248108
+original,23,trained,route-0,2,reverse,20,27,1,1,0.0,0.0,81:110:0
+original,23,trained,route-0,3,forward,20,19,0,0,0.0,0.0,
+original,23,trained,route-0,3,reverse,19,20,3,3,0.0,0.0,77:82:0 78:83:0 79:81:0
+original,23,trained,route-0,4,forward,19,18,1,1,0.5620956854791453,0.5620956854791453,76:72:0.562095685
+original,23,trained,route-0,4,reverse,18,19,2,2,0.0,0.0,73:78:0 73:79:0
+original,23,trained,route-0,5,forward,18,25,2,2,0.9530393263200592,0.6,73:102:0.6 74:100:0.353039326
+original,23,trained,route-0,5,reverse,25,18,1,1,0.0,0.0,101:75:0
+original,23,trained,route-1,1,forward,31,38,1,1,0.34766327038690836,0.34766327038690836,126:152:0.34766327
+original,23,trained,route-1,1,reverse,38,31,0,0,0.0,0.0,
+original,23,trained,route-1,2,forward,38,39,0,0,0.0,0.0,
+original,23,trained,route-1,2,reverse,39,38,1,1,0.0,0.0,157:154:0
+original,23,trained,route-1,3,forward,39,32,0,0,0.0,0.0,
+original,23,trained,route-1,3,reverse,32,39,1,1,0.0,0.0,131:157:0
+original,23,trained,route-1,4,forward,32,33,4,2,2.4,1.7999999999999998,128:132:0.6 128:135:0.6 129:135:0.6 130:135:0.6
+original,23,trained,route-1,4,reverse,33,32,2,2,0.0,0.0,135:128:0 135:131:0
+original,23,trained,route-1,5,forward,33,34,1,1,0.6,0.6,134:138:0.6
+original,23,trained,route-1,5,reverse,34,33,1,1,0.0,0.0,137:132:0
+original,23,trained,route-2,1,forward,44,45,1,1,0.39089460658763564,0.39089460658763564,176:181:0.390894607
+original,23,trained,route-2,1,reverse,45,44,2,2,0.0,0.0,180:176:0 182:178:0
+original,23,trained,route-2,2,forward,45,46,1,1,0.6,0.6,180:185:0.6
+original,23,trained,route-2,2,reverse,46,45,4,3,0.0,0.0,184:180:0 184:181:0 186:182:0 187:180:0
+original,23,trained,route-2,3,forward,46,47,0,0,0.0,0.0,
+original,23,trained,route-2,3,reverse,47,46,1,1,0.0,0.0,188:187:0
+original,23,trained,route-2,4,forward,47,40,1,1,0.6,0.6,191:163:0.6
+original,23,trained,route-2,4,reverse,40,47,1,1,0.0,0.0,163:191:0
+original,23,trained,route-2,5,forward,40,41,2,2,0.9645795356372264,0.6,160:164:0.6 162:167:0.364579536
+original,23,trained,route-2,5,reverse,41,40,1,1,0.0,0.0,166:163:0
+original,23,trained,route-3,1,forward,22,15,1,1,0.3498321444489545,0.3498321444489545,90:62:0.349832144
+original,23,trained,route-3,1,reverse,15,22,2,2,0.0,0.0,62:90:0 63:89:0
+original,23,trained,route-3,2,forward,15,8,0,0,0.0,0.0,
+original,23,trained,route-3,2,reverse,8,15,4,3,0.0,0.0,32:60:0 33:60:0 34:61:0 35:63:0
+original,23,trained,route-3,3,forward,8,9,1,1,0.5893217736660401,0.5893217736660401,34:37:0.589321774
+original,23,trained,route-3,3,reverse,9,8,1,1,0.0,0.0,36:32:0
+original,23,trained,route-3,4,forward,9,2,0,0,0.0,0.0,
+original,23,trained,route-3,4,reverse,2,9,1,1,0.0,0.0,8:37:0
+original,23,trained,route-3,5,forward,2,1,0,0,0.0,0.0,
+original,23,trained,route-3,5,reverse,1,2,0,0,0.0,0.0,
