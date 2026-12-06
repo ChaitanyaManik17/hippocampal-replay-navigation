@@ -1,0 +1,13 @@
+run_kind,label,agent,seed,original_final_successes,original_final_rollouts,original_final_success,blocked_initial_successes,blocked_initial_rollouts,blocked_initial_success,blocked_final_successes,blocked_final_rollouts,blocked_final_success,blocked_final_successful_efficiency,recovery_step
+replay,Adaptive replay,adaptive,11,3,3,1.0,0,3,0.0,3,3,1.0,0.25052591317651557,
+replay,Adaptive replay,adaptive,17,3,3,1.0,0,3,0.0,3,3,1.0,0.15453521982896543,
+replay,Adaptive replay,adaptive,23,3,3,1.0,0,3,0.0,0,3,0.0,,
+replay,Ordered replay,ordered,11,3,3,1.0,0,3,0.0,0,3,0.0,,
+replay,Ordered replay,ordered,17,3,3,1.0,0,3,0.0,0,3,0.0,,
+replay,Ordered replay,ordered,23,3,3,1.0,0,3,0.0,0,3,0.0,,
+replay,Random replay,random,11,3,3,1.0,0,3,0.0,2,3,0.6666666666666666,0.10856072766185126,
+replay,Random replay,random,17,3,3,1.0,0,3,0.0,3,3,1.0,0.37922764227642275,
+replay,Random replay,random,23,3,3,1.0,0,3,0.0,3,3,1.0,0.12370849979335996,
+replay,Silent rest,rest,11,3,3,1.0,0,3,0.0,0,3,0.0,,
+replay,Silent rest,rest,17,3,3,1.0,0,3,0.0,3,3,1.0,0.5714285714285714,
+replay,Silent rest,rest,23,3,3,1.0,0,3,0.0,0,3,0.0,,
