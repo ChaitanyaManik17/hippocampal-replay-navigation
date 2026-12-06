@@ -34,9 +34,7 @@ A cue is a set of channels under the shared codebook `4 * observation + local_ch
 - **Ambiguous cues.** If the cue matches the start of several learned routes, every valid continuation is listed and the best-matching one is scored. The number of valid continuations is logged per trial.
 - **Fixture check (synthetic).** `ScriptedRecall` on the committed `partial-route-cue` case scores 3/3 for intact, 0/3 with 3 misses for recurrent-off, and 2/3 with 1 miss for one-error, matching `integration.md`.
 
-![Scoring evidence](runs/scoring/scoring_evidence.png)
-
-*Left and middle panels: baseline navigation from the committed CSV. Right panel: synthetic ScriptedRecall test double, not model output. Regenerate with `python -m memory_evaluation evidence --output runs/scoring`.*
+To generate the baseline navigation and synthetic scoring-check figure locally, run `python -m memory_evaluation evidence --output runs/scoring`. The right panel shows the ScriptedRecall test double.
 
 ## Memory assays
 
@@ -57,16 +55,9 @@ The integrated model plugs in through `python -m memory_evaluation assays --mode
 
 ## Combined memory table
 
-**To be filled from the integrated SNN run.** The SNN (`snn_model.py`) is not in the repository yet, so this table has no model results. The pipeline was checked end to end with `TransitionTableMemory`, a first-order lookup table that is labeled synthetic in every output row. The stand-in shows that the sweeps, degradation detection and interference scoring work. It has no capacity limit and no spiking dynamics, so its curves say nothing about the hypothesis. Pipeline check output: `runs/memory/memory_table.md`.
+The integrated spiking network recovered zero of 4,845 post-cue bins across 969 trial rows. With clean cues in the standard diagnostic, 55 of 60 bins were silent and five predicted an incorrect position. Accuracy was already zero with intact cues, so these sweeps cannot establish a noise tolerance or capacity threshold.
 
-| Assay | Levels | Integrated SNN accuracy (mean ± SD) | Accuracy starts to fall at |
-| --- | --- | --- | --- |
-| Recurrence | on / off | pending integration | — |
-| Cue missing | 0, 0.25, 0.5, 0.75, 1.0 | pending integration | pending |
-| Cue spurious | 0, 2, 4, 6, 8 channels | pending integration | pending |
-| Memory load | 1, 2, 4, 6 routes | pending integration | pending |
-| Route similarity | 0–4 shared cells (2 routes) | pending integration | pending |
-| Interference | exposure 0, 10, 20, 40 | pending integration | — |
+The [complete assay table](snn_evidence/memory/memory_table.md) gives mean accuracy, seed variability, misses and errors at each level. The [trial rows](snn_evidence/memory/memory_assays.csv) and [spike diagnostics](snn_report.md) allow the results to be inspected independently. Reproduce with `python -m memory_evaluation assays --model snn_model:make_memory_model --output runs/memory`.
 
 ## Limitations
 
