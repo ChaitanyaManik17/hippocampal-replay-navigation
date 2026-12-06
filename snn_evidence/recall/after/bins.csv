@@ -1,0 +1,229 @@
+experiment,seed,condition,recurrence,route_id,bin,phase,end_ms,decoded,exc_spikes,place_counts,exc_events_ms_neuron,expected,status,inspected_target,target_voltage_max
+short,11,untrained,True,short-8-9-10-11,0,cue,25,8,10,8:10,7:32 7:33 8:34 8:35 16:32 16:33 18:34 18:35 25:32 25:33,,cue,9,0.16878835916887186
+short,11,untrained,True,short-8-9-10-11,1,recall,50,,0,,,9,silent,9,0.18862422575546223
+short,11,untrained,True,short-8-9-10-11,2,recall,75,,0,,,10,silent,10,0.0
+short,11,untrained,True,short-8-9-10-11,3,recall,100,,0,,,11,silent,11,0.0012709400358838327
+short,11,trained,True,short-8-9-10-11,0,cue,25,8,10,8:10,7:32 7:33 8:34 8:35 16:32 16:33 18:34 18:35 25:32 25:33,,cue,9,0.4981314654264018
+short,11,trained,True,short-8-9-10-11,1,recall,50,,0,,,9,silent,9,0.5566714579912628
+short,11,trained,True,short-8-9-10-11,2,recall,75,,0,,,10,silent,10,0.0
+short,11,trained,True,short-8-9-10-11,3,recall,100,,0,,,11,silent,11,0.0016498770631166132
+short,11,trained_recurrence_off,False,short-8-9-10-11,0,cue,25,8,10,8:10,7:32 7:33 8:34 8:35 16:32 16:33 18:34 18:35 25:32 25:33,,cue,9,0.0
+short,11,trained_recurrence_off,False,short-8-9-10-11,1,recall,50,,0,,,9,silent,9,0.0
+short,11,trained_recurrence_off,False,short-8-9-10-11,2,recall,75,,0,,,10,silent,10,0.0
+short,11,trained_recurrence_off,False,short-8-9-10-11,3,recall,100,,0,,,11,silent,11,0.0
+original,11,untrained,True,route-0,0,cue,25,18,9,18:9,7:75 8:72 9:73 9:74 16:75 18:72 19:73 20:74 25:75,,cue,11,0.0
+original,11,untrained,True,route-0,1,recall,50,,0,,,11,silent,11,0.0
+original,11,untrained,True,route-0,2,recall,75,,0,,,12,silent,12,0.022174153007432335
+original,11,untrained,True,route-0,3,recall,100,,0,,,5,silent,5,0.0006536567371214329
+original,11,untrained,True,route-0,4,recall,125,,0,,,4,silent,4,0.00010432511109658217
+original,11,untrained,True,route-0,5,recall,150,,0,,,3,silent,3,1.2967831051120359e-05
+original,11,untrained,True,route-1,0,cue,25,10,10,10:10,7:40 7:42 8:41 8:43 16:40 16:42 17:41 17:43 25:40 25:42,,cue,9,0.16878835916887186
+original,11,untrained,True,route-1,1,recall,50,,0,,,9,silent,9,0.0758414985803947
+original,11,untrained,True,route-1,2,recall,75,,0,,,16,silent,16,0.0
+original,11,untrained,True,route-1,3,recall,100,,0,,,17,silent,17,0.0017819560336497454
+original,11,untrained,True,route-1,4,recall,125,,0,,,24,silent,24,4.194674747340525e-05
+original,11,untrained,True,route-1,5,recall,150,,0,,,23,silent,23,8.56352660080102e-06
+original,11,untrained,True,route-2,0,cue,25,2,12,2:12,7:8 7:9 7:10 7:11 16:8 16:9 16:10 16:11 25:8 25:9 25:10 25:11,,cue,1,0.16878835916887186
+original,11,untrained,True,route-2,1,recall,50,,0,,,1,silent,1,0.18862422575546223
+original,11,untrained,True,route-2,2,recall,75,,0,,,8,silent,8,0.015483219311571069
+original,11,untrained,True,route-2,3,recall,100,,0,,,15,silent,15,0.0012709400358838327
+original,11,untrained,True,route-2,4,recall,125,,0,,,14,silent,14,0.00010432511109658217
+original,11,untrained,True,route-2,5,recall,150,,0,,,7,silent,7,8.56352660080102e-06
+original,11,untrained,True,route-3,0,cue,25,28,11,28:11,7:112 7:113 7:115 8:114 16:112 16:113 16:115 18:114 25:112 25:113 25:115,,cue,21,0.16878835916887186
+original,11,untrained,True,route-3,1,recall,50,,0,,,21,silent,21,0.18862422575546223
+original,11,untrained,True,route-3,2,recall,75,,0,,,22,silent,22,0.015483219311571069
+original,11,untrained,True,route-3,3,recall,100,,0,,,29,silent,29,0.0012709400358838327
+original,11,untrained,True,route-3,4,recall,125,,0,,,36,silent,36,0.0
+original,11,untrained,True,route-3,5,recall,150,,0,,,37,silent,37,0.0
+original,11,trained,True,route-0,0,cue,25,18,9,18:9,7:75 8:72 9:73 9:74 16:75 18:72 19:73 20:74 25:75,,cue,11,0.0
+original,11,trained,True,route-0,1,recall,50,,0,,,11,silent,11,0.0
+original,11,trained,True,route-0,2,recall,75,,0,,,12,silent,12,0.03793942629040932
+original,11,trained,True,route-0,3,recall,100,,0,,,5,silent,5,0.0007668387527674507
+original,11,trained,True,route-0,4,recall,125,,0,,,4,silent,4,0.00011091363377997514
+original,11,trained,True,route-0,5,recall,150,,0,,,3,silent,3,1.3091978443406175e-05
+original,11,trained,True,route-1,0,cue,25,10,10,10:10,7:40 7:42 8:41 8:43 16:40 16:42 17:41 17:43 25:40 25:42,,cue,9,0.5968359793020126
+original,11,trained,True,route-1,1,recall,50,10,2,10:2,26:41 26:43,9,wrong,9,0.6669756436592394
+original,11,trained,True,route-1,2,recall,75,,0,,,16,silent,16,0.0
+original,11,trained,True,route-1,3,recall,100,,0,,,17,silent,17,0.004104743845822181
+original,11,trained,True,route-1,4,recall,125,,0,,,24,silent,24,0.00012354998997486945
+original,11,trained,True,route-1,5,recall,150,,0,,,23,silent,23,8.70841974840788e-06
+original,11,trained,True,route-2,0,cue,25,2,12,2:12,7:8 7:9 7:10 7:11 16:8 16:9 16:10 16:11 25:8 25:9 25:10 25:11,,cue,1,0.5747716030218225
+original,11,trained,True,route-2,1,recall,50,,0,,,1,silent,1,0.6423182803604819
+original,11,trained,True,route-2,2,recall,75,,0,,,8,silent,8,0.026949017859466542
+original,11,trained,True,route-2,3,recall,100,,0,,,15,silent,15,0.001604768195195542
+original,11,trained,True,route-2,4,recall,125,,0,,,14,silent,14,0.00011721859783474548
+original,11,trained,True,route-2,5,recall,150,,0,,,7,silent,7,8.638207530590356e-06
+original,11,trained,True,route-3,0,cue,25,28,11,28:11,7:112 7:113 7:115 8:114 16:112 16:113 16:115 18:114 25:112 25:113 25:115,,cue,21,0.5718499750551326
+original,11,trained,True,route-3,1,recall,50,,0,,,21,silent,21,0.6390533051224028
+original,11,trained,True,route-3,2,recall,75,,0,,,22,silent,22,0.029049782960734072
+original,11,trained,True,route-3,3,recall,100,,0,,,29,silent,29,0.001538224814859993
+original,11,trained,True,route-3,4,recall,125,,0,,,36,silent,36,0.0
+original,11,trained,True,route-3,5,recall,150,,0,,,37,silent,37,0.0
+original,11,trained_recurrence_off,False,route-0,0,cue,25,18,9,18:9,7:75 8:72 9:73 9:74 16:75 18:72 20:73 20:74 25:75,,cue,11,0.0
+original,11,trained_recurrence_off,False,route-0,1,recall,50,,0,,,11,silent,11,0.0
+original,11,trained_recurrence_off,False,route-0,2,recall,75,,0,,,12,silent,12,0.0
+original,11,trained_recurrence_off,False,route-0,3,recall,100,,0,,,5,silent,5,0.0
+original,11,trained_recurrence_off,False,route-0,4,recall,125,,0,,,4,silent,4,0.0
+original,11,trained_recurrence_off,False,route-0,5,recall,150,,0,,,3,silent,3,0.0
+original,11,trained_recurrence_off,False,route-1,0,cue,25,10,10,10:10,7:40 7:42 8:41 8:43 16:40 16:42 18:41 18:43 25:40 25:42,,cue,9,0.0
+original,11,trained_recurrence_off,False,route-1,1,recall,50,,0,,,9,silent,9,0.0
+original,11,trained_recurrence_off,False,route-1,2,recall,75,,0,,,16,silent,16,0.0
+original,11,trained_recurrence_off,False,route-1,3,recall,100,,0,,,17,silent,17,0.0
+original,11,trained_recurrence_off,False,route-1,4,recall,125,,0,,,24,silent,24,0.0
+original,11,trained_recurrence_off,False,route-1,5,recall,150,,0,,,23,silent,23,0.0
+original,11,trained_recurrence_off,False,route-2,0,cue,25,2,12,2:12,7:8 7:9 7:10 7:11 16:8 16:9 16:10 16:11 25:8 25:9 25:10 25:11,,cue,1,0.0
+original,11,trained_recurrence_off,False,route-2,1,recall,50,,0,,,1,silent,1,0.0
+original,11,trained_recurrence_off,False,route-2,2,recall,75,,0,,,8,silent,8,0.0
+original,11,trained_recurrence_off,False,route-2,3,recall,100,,0,,,15,silent,15,0.0
+original,11,trained_recurrence_off,False,route-2,4,recall,125,,0,,,14,silent,14,0.0
+original,11,trained_recurrence_off,False,route-2,5,recall,150,,0,,,7,silent,7,0.0
+original,11,trained_recurrence_off,False,route-3,0,cue,25,28,11,28:11,7:112 7:113 7:115 8:114 16:112 16:113 16:115 18:114 25:112 25:113 25:115,,cue,21,0.0
+original,11,trained_recurrence_off,False,route-3,1,recall,50,,0,,,21,silent,21,0.0
+original,11,trained_recurrence_off,False,route-3,2,recall,75,,0,,,22,silent,22,0.0
+original,11,trained_recurrence_off,False,route-3,3,recall,100,,0,,,29,silent,29,0.0
+original,11,trained_recurrence_off,False,route-3,4,recall,125,,0,,,36,silent,36,0.0
+original,11,trained_recurrence_off,False,route-3,5,recall,150,,0,,,37,silent,37,0.0
+original,17,untrained,True,route-0,0,cue,25,44,10,44:10,7:176 7:179 8:177 8:178 16:176 16:179 18:177 18:178 25:176 25:179,,cue,43,0.16878835916887186
+original,17,untrained,True,route-0,1,recall,50,,0,,,43,silent,43,0.18862422575546223
+original,17,untrained,True,route-0,2,recall,75,,0,,,36,silent,36,0.022174153007432335
+original,17,untrained,True,route-0,3,recall,100,,0,,,37,silent,37,0.0012709400358838327
+original,17,untrained,True,route-0,4,recall,125,,0,,,30,silent,30,0.00010432511109658217
+original,17,untrained,True,route-0,5,recall,150,,0,,,29,silent,29,3.7006508488763225e-06
+original,17,untrained,True,route-1,0,cue,25,1,11,1:11,7:4 7:5 7:7 8:6 16:4 16:5 16:7 17:6 25:4 25:5 25:7,,cue,0,0.16878835916887186
+original,17,untrained,True,route-1,1,recall,50,,0,,,0,silent,0,0.18862422575546223
+original,17,untrained,True,route-1,2,recall,75,,0,,,7,silent,7,0.015483219311571069
+original,17,untrained,True,route-1,3,recall,100,,0,,,14,silent,14,0.0
+original,17,untrained,True,route-1,4,recall,125,,0,,,21,silent,21,0.00010432511109658217
+original,17,untrained,True,route-1,5,recall,150,,0,,,22,silent,22,8.56352660080102e-06
+original,17,untrained,True,route-2,0,cue,25,17,10,17:10,7:69 7:70 8:68 8:71 16:69 16:70 18:68 18:71 25:69 25:70,,cue,16,0.16878835916887186
+original,17,untrained,True,route-2,1,recall,50,,0,,,16,silent,16,0.18862422575546223
+original,17,untrained,True,route-2,2,recall,75,,0,,,9,silent,9,0.015483219311571069
+original,17,untrained,True,route-2,3,recall,100,,0,,,2,silent,2,0.0005492252832173685
+original,17,untrained,True,route-2,4,recall,125,,0,,,3,silent,3,4.5083156617108044e-05
+original,17,untrained,True,route-2,5,recall,150,,0,,,10,silent,10,7.401301697752645e-06
+original,17,untrained,True,route-3,0,cue,25,39,9,39:9,7:156 8:157 8:159 9:158 16:156 18:157 18:159 20:158 25:156,,cue,46,0.16414553294057305
+original,17,untrained,True,route-3,1,recall,50,,0,,,46,silent,46,0.08151225934129726
+original,17,untrained,True,route-3,2,recall,75,,0,,,47,silent,47,0.015483219311571069
+original,17,untrained,True,route-3,3,recall,100,,0,,,48,silent,48,0.001202882020338801
+original,17,untrained,True,route-3,4,recall,125,,0,,,41,silent,41,0.00010432511109658217
+original,17,untrained,True,route-3,5,recall,150,,0,,,40,silent,40,3.7006508488763225e-06
+original,17,trained,True,route-0,0,cue,25,44,10,44:10,7:176 7:179 8:177 8:178 16:176 16:179 18:177 18:178 25:176 25:179,,cue,43,0.46076836931962417
+original,17,trained,True,route-0,1,recall,50,,0,,,43,silent,43,0.5149174821266311
+original,17,trained,True,route-0,2,recall,75,,0,,,36,silent,36,0.039253105561188044
+original,17,trained,True,route-0,3,recall,100,,0,,,37,silent,37,0.0015234318388741763
+original,17,trained,True,route-0,4,recall,125,,0,,,30,silent,30,0.00011054510293550998
+original,17,trained,True,route-0,5,recall,150,,0,,,29,silent,29,3.7629952554766894e-06
+original,17,trained,True,route-1,0,cue,25,1,11,1:11,7:4 7:5 7:7 8:6 16:4 16:5 16:7 17:6 25:4 25:5 25:7,,cue,0,0.5747716030218225
+original,17,trained,True,route-1,1,recall,50,1,1,1:1,26:6,0,wrong,0,0.6423182803604819
+original,17,trained,True,route-1,2,recall,75,,0,,,7,silent,7,0.027862032281250493
+original,17,trained,True,route-1,3,recall,100,,0,,,14,silent,14,0.0
+original,17,trained,True,route-1,4,recall,125,,0,,,21,silent,21,0.00010959151750834053
+original,17,trained,True,route-1,5,recall,150,,0,,,22,silent,22,9.555224149794284e-06
+original,17,trained,True,route-2,0,cue,25,17,10,17:10,7:69 7:70 8:68 8:71 16:69 16:70 18:68 18:71 25:69 25:70,,cue,16,0.5866992487121793
+original,17,trained,True,route-2,1,recall,50,,0,,,16,silent,16,0.6556476529813631
+original,17,trained,True,route-2,2,recall,75,,0,,,9,silent,9,0.026323693918336916
+original,17,trained,True,route-2,3,recall,100,,0,,,2,silent,2,0.00063386174809476
+original,17,trained,True,route-2,4,recall,125,,0,,,3,silent,3,4.764521381096294e-05
+original,17,trained,True,route-2,5,recall,150,,0,,,10,silent,10,7.47552292142507e-06
+original,17,trained,True,route-3,0,cue,25,39,9,39:9,7:156 8:157 8:159 9:158 16:156 18:157 18:159 20:158 25:156,,cue,46,0.4755614400126802
+original,17,trained,True,route-3,1,recall,50,,0,,,46,silent,46,0.23615682216017686
+original,17,trained,True,route-3,2,recall,75,,0,,,47,silent,47,0.034450901912655
+original,17,trained,True,route-3,3,recall,100,,0,,,48,silent,48,0.001476233471309842
+original,17,trained,True,route-3,4,recall,125,,0,,,41,silent,41,0.00011091363377997514
+original,17,trained,True,route-3,5,recall,150,,0,,,40,silent,40,3.795761468378831e-06
+original,17,trained_recurrence_off,False,route-0,0,cue,25,44,10,44:10,7:176 7:179 8:177 8:178 16:176 16:179 18:177 18:178 25:176 25:179,,cue,43,0.0
+original,17,trained_recurrence_off,False,route-0,1,recall,50,,0,,,43,silent,43,0.0
+original,17,trained_recurrence_off,False,route-0,2,recall,75,,0,,,36,silent,36,0.0
+original,17,trained_recurrence_off,False,route-0,3,recall,100,,0,,,37,silent,37,0.0
+original,17,trained_recurrence_off,False,route-0,4,recall,125,,0,,,30,silent,30,0.0
+original,17,trained_recurrence_off,False,route-0,5,recall,150,,0,,,29,silent,29,0.0
+original,17,trained_recurrence_off,False,route-1,0,cue,25,1,11,1:11,7:4 7:5 7:7 8:6 16:4 16:5 16:7 18:6 25:4 25:5 25:7,,cue,0,0.0
+original,17,trained_recurrence_off,False,route-1,1,recall,50,,0,,,0,silent,0,0.0
+original,17,trained_recurrence_off,False,route-1,2,recall,75,,0,,,7,silent,7,0.0
+original,17,trained_recurrence_off,False,route-1,3,recall,100,,0,,,14,silent,14,0.0
+original,17,trained_recurrence_off,False,route-1,4,recall,125,,0,,,21,silent,21,0.0
+original,17,trained_recurrence_off,False,route-1,5,recall,150,,0,,,22,silent,22,0.0
+original,17,trained_recurrence_off,False,route-2,0,cue,25,17,10,17:10,7:69 7:70 8:68 8:71 16:69 16:70 18:68 18:71 25:69 25:70,,cue,16,0.0
+original,17,trained_recurrence_off,False,route-2,1,recall,50,,0,,,16,silent,16,0.0
+original,17,trained_recurrence_off,False,route-2,2,recall,75,,0,,,9,silent,9,0.0
+original,17,trained_recurrence_off,False,route-2,3,recall,100,,0,,,2,silent,2,0.0
+original,17,trained_recurrence_off,False,route-2,4,recall,125,,0,,,3,silent,3,0.0
+original,17,trained_recurrence_off,False,route-2,5,recall,150,,0,,,10,silent,10,0.0
+original,17,trained_recurrence_off,False,route-3,0,cue,25,39,9,39:9,7:156 8:157 8:159 9:158 16:156 18:157 18:159 20:158 25:156,,cue,46,0.0
+original,17,trained_recurrence_off,False,route-3,1,recall,50,,0,,,46,silent,46,0.0
+original,17,trained_recurrence_off,False,route-3,2,recall,75,,0,,,47,silent,47,0.0
+original,17,trained_recurrence_off,False,route-3,3,recall,100,,0,,,48,silent,48,0.0
+original,17,trained_recurrence_off,False,route-3,4,recall,125,,0,,,41,silent,41,0.0
+original,17,trained_recurrence_off,False,route-3,5,recall,150,,0,,,40,silent,40,0.0
+original,23,untrained,True,route-0,0,cue,25,26,11,26:11,7:105 7:106 7:107 8:104 16:105 16:106 16:107 17:104 25:105 25:106 25:107,,cue,27,0.0
+original,23,untrained,True,route-0,1,recall,50,,0,,,27,silent,27,0.0
+original,23,untrained,True,route-0,2,recall,75,,0,,,20,silent,20,0.015483219311571069
+original,23,untrained,True,route-0,3,recall,100,,0,,,19,silent,19,0.0005110159977659137
+original,23,untrained,True,route-0,4,recall,125,,0,,,18,silent,18,0.0
+original,23,untrained,True,route-0,5,recall,150,,0,,,25,silent,25,0.0
+original,23,untrained,True,route-1,0,cue,25,31,9,31:9,7:124 8:125 8:126 8:127 16:124 18:125 18:126 18:127 25:124,,cue,38,0.16414553294057305
+original,23,untrained,True,route-1,1,recall,50,,0,,,38,silent,38,0.08151225934129726
+original,23,untrained,True,route-1,2,recall,75,,0,,,39,silent,39,0.022174153007432335
+original,23,untrained,True,route-1,3,recall,100,,0,,,32,silent,32,0.0012709400358838327
+original,23,untrained,True,route-1,4,recall,125,,0,,,33,silent,33,4.5083156617108044e-05
+original,23,untrained,True,route-1,5,recall,150,,0,,,34,silent,34,8.56352660080102e-06
+original,23,untrained,True,route-2,0,cue,25,44,11,44:11,7:176 7:178 7:179 8:177 16:176 16:178 16:179 17:177 25:176 25:178 25:179,,cue,45,0.16878835916887186
+original,23,untrained,True,route-2,1,recall,50,,0,,,45,silent,45,0.18862422575546223
+original,23,untrained,True,route-2,2,recall,75,,0,,,46,silent,46,0.006225449306606113
+original,23,untrained,True,route-2,3,recall,100,,0,,,47,silent,47,0.0012709400358838327
+original,23,untrained,True,route-2,4,recall,125,,0,,,40,silent,40,0.00010432511109658217
+original,23,untrained,True,route-2,5,recall,150,,0,,,41,silent,41,0.0
+original,23,untrained,True,route-3,0,cue,25,22,10,22:10,7:88 7:89 8:90 8:91 16:88 16:89 17:91 18:90 25:88 25:89,,cue,15,0.16414553294057305
+original,23,untrained,True,route-3,1,recall,50,,0,,,15,silent,15,0.08151225934129726
+original,23,untrained,True,route-3,2,recall,75,,0,,,8,silent,8,0.006690933695861256
+original,23,untrained,True,route-3,3,recall,100,,0,,,9,silent,9,0.0012709400358838327
+original,23,untrained,True,route-3,4,recall,125,,0,,,2,silent,2,0.00010432511109658217
+original,23,untrained,True,route-3,5,recall,150,,0,,,1,silent,1,8.56352660080102e-06
+original,23,trained,True,route-0,0,cue,25,26,11,26:11,7:105 7:106 7:107 8:104 16:105 16:106 16:107 17:104 25:105 25:106 25:107,,cue,27,0.0
+original,23,trained,True,route-0,1,recall,50,26,1,26:1,26:104,27,wrong,27,0.0
+original,23,trained,True,route-0,2,recall,75,,0,,,20,silent,20,0.026323693918336916
+original,23,trained,True,route-0,3,recall,100,,0,,,19,silent,19,0.0016359548812283212
+original,23,trained,True,route-0,4,recall,125,,0,,,18,silent,18,0.0
+original,23,trained,True,route-0,5,recall,150,,0,,,25,silent,25,0.0
+original,23,trained,True,route-1,0,cue,25,31,9,31:9,7:124 8:125 8:126 8:127 16:124 18:125 18:126 18:127 25:124,,cue,38,0.4755614400126802
+original,23,trained,True,route-1,1,recall,50,,0,,,38,silent,38,0.23615682216017686
+original,23,trained,True,route-1,2,recall,75,,0,,,39,silent,39,0.03817363725793247
+original,23,trained,True,route-1,3,recall,100,,0,,,32,silent,32,0.0014700638923198618
+original,23,trained,True,route-1,4,recall,125,,0,,,33,silent,33,5.324328042830473e-05
+original,23,trained,True,route-1,5,recall,150,,0,,,34,silent,34,8.641905762881782e-06
+original,23,trained,True,route-2,0,cue,25,44,11,44:11,7:176 7:178 7:179 8:177 16:176 16:178 16:179 17:177 25:176 25:178 25:179,,cue,45,0.5498204937824059
+original,23,trained,True,route-2,1,recall,50,44,1,44:1,26:177,45,wrong,45,0.6144349376631565
+original,23,trained,True,route-2,2,recall,75,,0,,,46,silent,46,0.026494264780108554
+original,23,trained,True,route-2,3,recall,100,,0,,,47,silent,47,0.0018514863256351018
+original,23,trained,True,route-2,4,recall,125,,0,,,40,silent,40,0.00011175909369727879
+original,23,trained,True,route-2,5,recall,150,,0,,,41,silent,41,0.0
+original,23,trained,True,route-3,0,cue,25,22,10,22:10,7:88 7:89 8:90 8:91 16:88 16:89 17:91 18:90 25:88 25:89,,cue,15,0.47852819825264303
+original,23,trained,True,route-3,1,recall,50,22,1,22:1,26:91,15,wrong,15,0.2376300707020445
+original,23,trained,True,route-3,2,recall,75,,0,,,8,silent,8,0.02970643830690258
+original,23,trained,True,route-3,3,recall,100,,0,,,9,silent,9,0.0015516247378220794
+original,23,trained,True,route-3,4,recall,125,,0,,,2,silent,2,0.00012099998195591922
+original,23,trained,True,route-3,5,recall,150,,0,,,1,silent,1,8.641905762881782e-06
+original,23,trained_recurrence_off,False,route-0,0,cue,25,26,11,26:11,7:105 7:106 7:107 9:104 16:105 16:106 16:107 20:104 25:105 25:106 25:107,,cue,27,0.0
+original,23,trained_recurrence_off,False,route-0,1,recall,50,,0,,,27,silent,27,0.0
+original,23,trained_recurrence_off,False,route-0,2,recall,75,,0,,,20,silent,20,0.0
+original,23,trained_recurrence_off,False,route-0,3,recall,100,,0,,,19,silent,19,0.0
+original,23,trained_recurrence_off,False,route-0,4,recall,125,,0,,,18,silent,18,0.0
+original,23,trained_recurrence_off,False,route-0,5,recall,150,,0,,,25,silent,25,0.0
+original,23,trained_recurrence_off,False,route-1,0,cue,25,31,9,31:9,7:124 8:125 8:126 8:127 16:124 18:125 18:126 18:127 25:124,,cue,38,0.0
+original,23,trained_recurrence_off,False,route-1,1,recall,50,,0,,,38,silent,38,0.0
+original,23,trained_recurrence_off,False,route-1,2,recall,75,,0,,,39,silent,39,0.0
+original,23,trained_recurrence_off,False,route-1,3,recall,100,,0,,,32,silent,32,0.0
+original,23,trained_recurrence_off,False,route-1,4,recall,125,,0,,,33,silent,33,0.0
+original,23,trained_recurrence_off,False,route-1,5,recall,150,,0,,,34,silent,34,0.0
+original,23,trained_recurrence_off,False,route-2,0,cue,25,44,11,44:11,7:176 7:178 7:179 8:177 16:176 16:178 16:179 18:177 25:176 25:178 25:179,,cue,45,0.0
+original,23,trained_recurrence_off,False,route-2,1,recall,50,,0,,,45,silent,45,0.0
+original,23,trained_recurrence_off,False,route-2,2,recall,75,,0,,,46,silent,46,0.0
+original,23,trained_recurrence_off,False,route-2,3,recall,100,,0,,,47,silent,47,0.0
+original,23,trained_recurrence_off,False,route-2,4,recall,125,,0,,,40,silent,40,0.0
+original,23,trained_recurrence_off,False,route-2,5,recall,150,,0,,,41,silent,41,0.0
+original,23,trained_recurrence_off,False,route-3,0,cue,25,22,10,22:10,7:88 7:89 8:90 8:91 16:88 16:89 18:90 18:91 25:88 25:89,,cue,15,0.0
+original,23,trained_recurrence_off,False,route-3,1,recall,50,,0,,,15,silent,15,0.0
+original,23,trained_recurrence_off,False,route-3,2,recall,75,,0,,,8,silent,8,0.0
+original,23,trained_recurrence_off,False,route-3,3,recall,100,,0,,,9,silent,9,0.0
+original,23,trained_recurrence_off,False,route-3,4,recall,125,,0,,,2,silent,2,0.0
+original,23,trained_recurrence_off,False,route-3,5,recall,150,,0,,,1,silent,1,0.0

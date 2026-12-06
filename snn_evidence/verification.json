@@ -1,0 +1,223 @@
+{
+  "verification_date": "2026-12-06",
+  "baseline_commit": "699dfad805cba03b03bf57a0f69270a4b2a34e0f",
+  "merged_main_commit": "1b173d22668ae7df1da1ecf529eb82bf0086cb99",
+  "runtime": {
+    "python": "3.14.4",
+    "numpy": "2.3.5",
+    "matplotlib": "3.10.8",
+    "torch": "2.15.0",
+    "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O"
+  },
+  "commands": [
+    {
+      "command": "python -m unittest discover -v",
+      "exit_code": 0
+    },
+    {
+      "command": "python -m parallel_fixtures --check",
+      "exit_code": 0
+    },
+    {
+      "command": "python -m memory_evaluation assays --model snn_model:make_memory_model --output runs/snn_memory",
+      "exit_code": 0
+    },
+    {
+      "command": "python -m replay_runner --config replay_smoke_config.json --agent snn_model:make_agent --output runs/snn_replay_smoke",
+      "exit_code": 0
+    },
+    {
+      "command": "python -m snn_diagnostics --config snn_pilot_config.json --output runs/snn_pilot_verified",
+      "exit_code": 0
+    },
+    {
+      "command": "python -m snn_recall_diagnostics --model-file /private/tmp/els-snn-original.py --output runs/snn_recall_before",
+      "exit_code": 0
+    },
+    {
+      "command": "python -m snn_recall_diagnostics --output runs/snn_recall_after",
+      "exit_code": 0
+    },
+    {
+      "command": "python -m snn_recall_diagnostics --persistent-current-ms 5 --output runs/snn_recall_persistent",
+      "exit_code": 0
+    }
+  ],
+  "unit_tests": {
+    "run": 84,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "fixture_check": "schema v1: 3 maze episodes, 3 plasticity cases, 1 recall case",
+  "model_dynamics_changed": false,
+  "before_after_bins_and_edges_byte_identical": true,
+  "clean_cue_public_assay_counts": [
+    {
+      "seed": 11,
+      "correct": 0,
+      "missed": 19,
+      "wrong": 1,
+      "bins": 20
+    },
+    {
+      "seed": 17,
+      "correct": 0,
+      "missed": 19,
+      "wrong": 1,
+      "bins": 20
+    },
+    {
+      "seed": 23,
+      "correct": 0,
+      "missed": 17,
+      "wrong": 3,
+      "bins": 20
+    }
+  ],
+  "full_memory_assay": {
+    "rows": 969,
+    "correct": 0,
+    "missed": 4670,
+    "wrong": 175,
+    "bins": 4845,
+    "note": "Pooled descriptive counts; repeated routes/draws/conditions are not independent seeds."
+  },
+  "replay_smoke": {
+    "evaluation_rows": 72,
+    "conditions": {
+      "rest": {
+        "sessions": 10,
+        "offline_ms": 10000,
+        "replayed_transitions": 0,
+        "update_count": 0,
+        "maze_calls_offline": 0
+      },
+      "random": {
+        "sessions": 10,
+        "offline_ms": 10000,
+        "replayed_transitions": 400,
+        "update_count": 400,
+        "maze_calls_offline": 0
+      },
+      "ordered": {
+        "sessions": 10,
+        "offline_ms": 10000,
+        "replayed_transitions": 400,
+        "update_count": 400,
+        "maze_calls_offline": 0
+      },
+      "adaptive": {
+        "sessions": 10,
+        "offline_ms": 10000,
+        "replayed_transitions": 400,
+        "update_count": 400,
+        "maze_calls_offline": 0
+      }
+    }
+  },
+  "pilot_seeds": [
+    {
+      "seed": 11,
+      "training_actions": 3000,
+      "offline_ms": 0,
+      "replay_updates": 0,
+      "training_episodes_including_cutoff": 194,
+      "training_successes": 193,
+      "initial_successes": 8,
+      "final_successes": 10,
+      "evaluation_rollouts_per_checkpoint": 10,
+      "final_success_rate": 1.0,
+      "final_mean_length_all_rollouts": 14.2
+    },
+    {
+      "seed": 17,
+      "training_actions": 3000,
+      "offline_ms": 0,
+      "replay_updates": 0,
+      "training_episodes_including_cutoff": 173,
+      "training_successes": 171,
+      "initial_successes": 2,
+      "final_successes": 10,
+      "evaluation_rollouts_per_checkpoint": 10,
+      "final_success_rate": 1.0,
+      "final_mean_length_all_rollouts": 16.9
+    },
+    {
+      "seed": 23,
+      "training_actions": 3000,
+      "offline_ms": 0,
+      "replay_updates": 0,
+      "training_episodes_including_cutoff": 203,
+      "training_successes": 202,
+      "initial_successes": 1,
+      "final_successes": 10,
+      "evaluation_rollouts_per_checkpoint": 10,
+      "final_success_rate": 1.0,
+      "final_mean_length_all_rollouts": 12.3
+    }
+  ],
+  "rerun_artifacts_identical_to_existing_evidence": [
+    {
+      "path": "snn_evidence/pilot_evaluation.csv",
+      "rerun": "runs/snn_pilot_verified/pilot_evaluation.csv",
+      "sha256": "c5f19a527bc08411143bded9aa27ac3597cef8230a525aa5563bbaca01ddb5bd"
+    },
+    {
+      "path": "snn_evidence/pilot_training_episodes.csv",
+      "rerun": "runs/snn_pilot_verified/pilot_training_episodes.csv",
+      "sha256": "6b0dafd333fa4e47034e6ba4048c1ebe247b9b96cbee19e7be792db4d78157a9"
+    },
+    {
+      "path": "snn_evidence/spikes.csv",
+      "rerun": "runs/snn_pilot_verified/spikes.csv",
+      "sha256": "053acd09a61896b3b33976a6162ea75b75540675e6a2c6be2aae1ef55d240362"
+    },
+    {
+      "path": "snn_evidence/plasticity_trace.csv",
+      "rerun": "runs/snn_pilot_verified/plasticity_trace.csv",
+      "sha256": "b49d76fd51092b761bd3676b3906f8285f53e3ce34ee0dc515568a15f44aa0af"
+    },
+    {
+      "path": "snn_evidence/replay_smoke/config.json",
+      "rerun": "runs/snn_replay_smoke/config.json",
+      "sha256": "023927a70ec90fabccaa9bb6804b5e7be5ace34df5e94244d467a0d432c490c3"
+    },
+    {
+      "path": "snn_evidence/replay_smoke/evaluation.csv",
+      "rerun": "runs/snn_replay_smoke/evaluation.csv",
+      "sha256": "8e1e8ac4e5efc21c160dfe4b3b5c523e72621a67ceed7b1299ab3b30ce66e7cb"
+    },
+    {
+      "path": "snn_evidence/replay_smoke/offline_sessions.csv",
+      "rerun": "runs/snn_replay_smoke/offline_sessions.csv",
+      "sha256": "3d539e138e76e650428b9d41b2750d6d281f840e195eff94324677978bbcdce5"
+    },
+    {
+      "path": "snn_evidence/replay_smoke/replay_log.csv",
+      "rerun": "runs/snn_replay_smoke/replay_log.csv",
+      "sha256": "7823ac3e559e9f139227160f5be04af8953cf0a2b5a40633620142625870b333"
+    }
+  ],
+  "source_sha256": {
+    "snn_model.py": "11774835cb534e175bc92f8042e48e21cabc4feb25ba80995e60c613ffbfe6a1",
+    "snn_recall_diagnostics.py": "f473923c09415a15ddf7c8c9d3c99a4f08bf03cdc8bfe1a6225b90a913fc2735",
+    "snn_diagnostics.py": "f68be7da4ad216d7768a5faf88a203707d885744fa2b41fd78ac4adf5a2e97aa",
+    "memory_evaluation.py": "8442a52f37dedd1cba843adfc87c0fdb711ea2a3c7ea99df97f2d0150f640c54",
+    "test_snn_model.py": "3f8f4a51b255811d93b6e5824cd78089894a22ba8345450858a2b61450810b57"
+  },
+  "new_evidence_sha256": {
+    "snn_evidence/recall/after/bins.csv": "b19e6c522cf5d5b4d4cb0ee79210aca1e6ca86ff53404ba357063f9c84a027c6",
+    "snn_evidence/recall/after/edges.csv": "97cc3c1a05d2ea12f7bf02bb81d9d6611f6574aad601ab13b5d768234139a449",
+    "snn_evidence/recall/after/summary.json": "db22b59cf3a407367c150e98ef436b494b04cdd3ec240bb20463731f6152553d",
+    "snn_evidence/recall/before/bins.csv": "b19e6c522cf5d5b4d4cb0ee79210aca1e6ca86ff53404ba357063f9c84a027c6",
+    "snn_evidence/recall/before/edges.csv": "97cc3c1a05d2ea12f7bf02bb81d9d6611f6574aad601ab13b5d768234139a449",
+    "snn_evidence/recall/before/summary.json": "cbcad34d4455fe236f456e877ef2150a4c35649ffb1a693783acdc4e4aed4219",
+    "snn_evidence/recall/persistent_current_5ms/bins.csv": "da25a9c49ed002006b56ba7a4b34dea70c2b3c194c3435de9d0ab5683db05124",
+    "snn_evidence/recall/persistent_current_5ms/edges.csv": "72cbd498ae1ee92117e65d4b7915716bae2e2458bc3169bd3548dea303df91d7",
+    "snn_evidence/recall/persistent_current_5ms/summary.json": "dc5cb2012b972f3a7c5136d68ec5327a8bfa51dab73208862959d1d4956709ad",
+    "snn_evidence/memory/memory_assays.csv": "ea5169623ab0d67a7e77c328488deb917f93595c7916694971e9579adb505bfa",
+    "snn_evidence/memory/memory_summary.csv": "95d890cdb3df8703d6620fcb8a10eed8d0fb4a0c660fe9f3426bbe059aa63426",
+    "snn_evidence/memory/memory_table.md": "c9293958027aa6651296c62df758129794d426098a4105de90c7b18d727bb093"
+  }
+}

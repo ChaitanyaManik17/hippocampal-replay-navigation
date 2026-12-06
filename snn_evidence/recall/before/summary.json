@@ -1,0 +1,414 @@
+{
+  "assay_config": {
+    "seeds": [
+      11,
+      17,
+      23
+    ],
+    "num_observations": 49,
+    "width": 7,
+    "route_length": 6,
+    "cue_positions": 1,
+    "recall_bins": 5,
+    "cue_ms": 25,
+    "bin_ms": 25,
+    "exposure_per_route": 20,
+    "noise_draws": 5,
+    "base_route_count": 4,
+    "fixed_noise": {
+      "missing": 0.25,
+      "spurious": 0
+    },
+    "missing_levels": [
+      0.0,
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "spurious_levels": [
+      0,
+      2,
+      4,
+      6,
+      8
+    ],
+    "load_levels": [
+      1,
+      2,
+      4,
+      6
+    ],
+    "similarity_count": 2,
+    "shared_levels": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "interference_exposures": [
+      0,
+      10,
+      20,
+      40
+    ],
+    "interference_routes": 4,
+    "degradation_tolerance": 0.1
+  },
+  "short_config": {
+    "seeds": [
+      11
+    ],
+    "num_observations": 49,
+    "width": 7,
+    "route_length": 4,
+    "cue_positions": 1,
+    "recall_bins": 3,
+    "cue_ms": 25,
+    "bin_ms": 25,
+    "exposure_per_route": 20,
+    "noise_draws": 5,
+    "base_route_count": 1,
+    "fixed_noise": {
+      "missing": 0.25,
+      "spurious": 0
+    },
+    "missing_levels": [
+      0.0,
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "spurious_levels": [
+      0,
+      2,
+      4,
+      6,
+      8
+    ],
+    "load_levels": [
+      1,
+      2,
+      4,
+      6
+    ],
+    "similarity_count": 2,
+    "shared_levels": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "interference_exposures": [
+      0,
+      10,
+      20,
+      40
+    ],
+    "interference_routes": 4,
+    "degradation_tolerance": 0.1
+  },
+  "routes": [
+    {
+      "experiment": "short",
+      "seed": 11,
+      "routes": {
+        "short-8-9-10-11": [
+          8,
+          9,
+          10,
+          11
+        ]
+      }
+    },
+    {
+      "experiment": "original",
+      "seed": 11,
+      "routes": {
+        "route-0": [
+          18,
+          11,
+          12,
+          5,
+          4,
+          3
+        ],
+        "route-1": [
+          10,
+          9,
+          16,
+          17,
+          24,
+          23
+        ],
+        "route-2": [
+          2,
+          1,
+          8,
+          15,
+          14,
+          7
+        ],
+        "route-3": [
+          28,
+          21,
+          22,
+          29,
+          36,
+          37
+        ]
+      }
+    },
+    {
+      "experiment": "original",
+      "seed": 17,
+      "routes": {
+        "route-0": [
+          44,
+          43,
+          36,
+          37,
+          30,
+          29
+        ],
+        "route-1": [
+          1,
+          0,
+          7,
+          14,
+          21,
+          22
+        ],
+        "route-2": [
+          17,
+          16,
+          9,
+          2,
+          3,
+          10
+        ],
+        "route-3": [
+          39,
+          46,
+          47,
+          48,
+          41,
+          40
+        ]
+      }
+    },
+    {
+      "experiment": "original",
+      "seed": 23,
+      "routes": {
+        "route-0": [
+          26,
+          27,
+          20,
+          19,
+          18,
+          25
+        ],
+        "route-1": [
+          31,
+          38,
+          39,
+          32,
+          33,
+          34
+        ],
+        "route-2": [
+          44,
+          45,
+          46,
+          47,
+          40,
+          41
+        ],
+        "route-3": [
+          22,
+          15,
+          8,
+          9,
+          2,
+          1
+        ]
+      }
+    }
+  ],
+  "counts": [
+    {
+      "experiment": "short",
+      "seed": 11,
+      "condition": "untrained",
+      "correct": 0,
+      "silent": 3,
+      "wrong": 0,
+      "zero_spike_bins": 3,
+      "tied_bins": 0,
+      "bins": 3
+    },
+    {
+      "experiment": "short",
+      "seed": 11,
+      "condition": "trained",
+      "correct": 0,
+      "silent": 3,
+      "wrong": 0,
+      "zero_spike_bins": 3,
+      "tied_bins": 0,
+      "bins": 3
+    },
+    {
+      "experiment": "short",
+      "seed": 11,
+      "condition": "trained_recurrence_off",
+      "correct": 0,
+      "silent": 3,
+      "wrong": 0,
+      "zero_spike_bins": 3,
+      "tied_bins": 0,
+      "bins": 3
+    },
+    {
+      "experiment": "original",
+      "seed": 11,
+      "condition": "untrained",
+      "correct": 0,
+      "silent": 20,
+      "wrong": 0,
+      "zero_spike_bins": 20,
+      "tied_bins": 0,
+      "bins": 20
+    },
+    {
+      "experiment": "original",
+      "seed": 11,
+      "condition": "trained",
+      "correct": 0,
+      "silent": 19,
+      "wrong": 1,
+      "zero_spike_bins": 19,
+      "tied_bins": 0,
+      "bins": 20
+    },
+    {
+      "experiment": "original",
+      "seed": 11,
+      "condition": "trained_recurrence_off",
+      "correct": 0,
+      "silent": 20,
+      "wrong": 0,
+      "zero_spike_bins": 20,
+      "tied_bins": 0,
+      "bins": 20
+    },
+    {
+      "experiment": "original",
+      "seed": 17,
+      "condition": "untrained",
+      "correct": 0,
+      "silent": 20,
+      "wrong": 0,
+      "zero_spike_bins": 20,
+      "tied_bins": 0,
+      "bins": 20
+    },
+    {
+      "experiment": "original",
+      "seed": 17,
+      "condition": "trained",
+      "correct": 0,
+      "silent": 19,
+      "wrong": 1,
+      "zero_spike_bins": 19,
+      "tied_bins": 0,
+      "bins": 20
+    },
+    {
+      "experiment": "original",
+      "seed": 17,
+      "condition": "trained_recurrence_off",
+      "correct": 0,
+      "silent": 20,
+      "wrong": 0,
+      "zero_spike_bins": 20,
+      "tied_bins": 0,
+      "bins": 20
+    },
+    {
+      "experiment": "original",
+      "seed": 23,
+      "condition": "untrained",
+      "correct": 0,
+      "silent": 20,
+      "wrong": 0,
+      "zero_spike_bins": 20,
+      "tied_bins": 0,
+      "bins": 20
+    },
+    {
+      "experiment": "original",
+      "seed": 23,
+      "condition": "trained",
+      "correct": 0,
+      "silent": 17,
+      "wrong": 3,
+      "zero_spike_bins": 17,
+      "tied_bins": 0,
+      "bins": 20
+    },
+    {
+      "experiment": "original",
+      "seed": 23,
+      "condition": "trained_recurrence_off",
+      "correct": 0,
+      "silent": 20,
+      "wrong": 0,
+      "zero_spike_bins": 20,
+      "tied_bins": 0,
+      "bins": 20
+    }
+  ],
+  "kind": "real_snn_spike_derived_recall",
+  "persistent_current_ms": null,
+  "runtime": {
+    "python": "3.14.4",
+    "numpy": "2.3.5"
+  },
+  "source_sha256": {
+    "model": "7d3097f5e4877c4a10c3d4b4c092d16ba3dd75d7fb3c05dbb902b89ade4648ab",
+    "diagnostics": "f473923c09415a15ddf7c8c9d3c99a4f08bf03cdc8bfe1a6225b90a913fc2735",
+    "evaluator": "8442a52f37dedd1cba843adfc87c0fdb711ea2a3c7ea99df97f2d0150f640c54"
+  },
+  "silent_definition": "None prediction; zero-spike and tied bins also counted separately",
+  "model_config": {
+    "decision_ms": 25,
+    "learning_ms": 25,
+    "membrane_tau_ms": 10.0,
+    "refractory_ms": 2,
+    "pair_tau_ms": 20.0,
+    "eligibility_tau_ms": 600.0,
+    "a_plus": 1.0,
+    "a_minus": 1.05,
+    "eligibility_limit": 10.0,
+    "learning_rate": 0.015,
+    "recurrent_probability": 0.08,
+    "recurrent_initial": 0.12,
+    "recurrent_max": 0.6,
+    "readout_initial": 0.25,
+    "readout_max": 1.0,
+    "place_drive": 2.0,
+    "teaching_drive": 4.0,
+    "excitatory_to_inhibitory": 0.12,
+    "inhibitory_to_excitatory": 0.18,
+    "action_pool_size": 4,
+    "inhibitory_size": 4,
+    "epsilon_start": 0.8,
+    "epsilon_end": 0.1,
+    "epsilon_decay_steps": 2000
+  }
+}
